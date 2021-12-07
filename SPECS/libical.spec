@@ -2,8 +2,8 @@
 
 Summary:	Reference implementation of the iCalendar data type and serialization format
 Name:		libical
-Version:	3.0.10
-Release:	2%{?dist}
+Version:	3.0.11
+Release:	1%{?dist}
 License:	LGPLv2 or MPLv2.0
 URL:		https://libical.github.io/libical/
 Source:		https://github.com/%{name}/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -133,6 +133,9 @@ make test ARGS="-V" -C %{_target_platform}
 %{_datadir}/gtk-doc/html/%{name}-glib
 
 %changelog
+* Mon Oct 18 2021 Milan Crha <mcrha@redhat.com> - 3.0.11-1
+- Resolves: #2014989 (Update to 3.0.11)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.0.10-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
