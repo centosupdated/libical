@@ -2,7 +2,7 @@
 
 Summary:	Reference implementation of the iCalendar data type and serialization format
 Name:		libical
-Version:	3.0.12
+Version:	3.0.14
 Release:	1%{?dist}
 License:	LGPLv2 or MPLv2.0
 URL:		https://libical.github.io/libical/
@@ -84,12 +84,12 @@ Development files needed for building things which link against %{name}-glib.
 rm %{buildroot}/%{_libexecdir}/libical/ical-glib-src-generator
 
 %check
-make test ARGS="-V" -C %{_target_platform}
+make test ARGS="-V" -C %{_vpath_builddir}
 
 %ldconfig_scriptlets
 
 %files
-%doc ReadMe.txt THANKS
+%doc README.md ReleaseNotes.txt THANKS
 %license LICENSE
 %{_libdir}/libical.so.3
 %{_libdir}/libical.so.%{version}
@@ -133,6 +133,12 @@ make test ARGS="-V" -C %{_target_platform}
 %{_datadir}/gtk-doc/html/%{name}-glib
 
 %changelog
+* Mon Feb 14 2022 Milan Crha <mcrha@redhat.com> - 3.0.14-1
+- Resolves: #2054087 (Update to 3.0.14)
+
+* Tue Jan 18 2022 Milan Crha <mcrha@redhat.com> - 3.0.13-1
+- Resolves: #2041724 (Update to 3.0.13)
+
 * Mon Dec 13 2021 Milan Crha <mcrha@redhat.com> - 3.0.12-1
 - Resolves: #2031657 (Update to 3.0.12)
 
